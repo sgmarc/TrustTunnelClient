@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Added the Linux platform adapter C API library (`libtrusttunnel.a`, `include/trusttunnel/trusttunnel.h`) with `start`/`stop` and `start_ex`/`stop_ex` operations, VPN state callbacks, and JSON connection-info events.
+- Added the TrustTunnel Linux D-Bus daemon (`trusttunneld`) exposing `Start`/`Stop`/`GetState` with broadcast state signals and connection info delivered to the `Start` initiator only, Polkit authorization, privileged configuration sanitizing, and systemd/D-Bus/Polkit installation resources.
 
 ### Changed
 
@@ -23,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed the HTTP/3 handoff discarding server datagrams as coming from anunknown path, which prevented the QUIC handshake from completing after a valid Retry.
 - TCP early ACK for exclusions (`VpnSettings::exclusions_tcp_early_ack_enabled`) now applies to IPv4 destinations only. Before, a connection to an IPv6 destination got a successful connect result and then stalled if the endpoint had no IPv6, so the application did not fall back to IPv4.
 - A connection no longer stalls if the library moves it to another upstream after it reads the first data (for example, after the TLS ClientHello) and that upstream reports an error. Now the client side of the connection is closed.
+- Hardened the Linux D-Bus daemon against shell injection through `[listener.tun] device_name`: the name is now validated against a strict allowlist and rejected with `InvalidConfig`.
 
 ### Security
 
